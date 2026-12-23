@@ -12,7 +12,7 @@ $heroProduct = $popular[0] ?? ($newArrivals[0] ?? null);
 echo '<p class="announce"><span>✦</span> Free shipping on orders over ₹999 <span class="announce__divider">•</span> Secure checkout <span class="announce__divider">•</span> Easy shopping</p>';
 
 echo '<section class="home-hero">';
-echo '<div class="home-hero__copy"><span class="eyebrow"><i></i> THE CLOUDMART EDIT</span><h1>Little things.<br><em>Better living.</em></h1><p>Discover everyday essentials, thoughtful finds and great deals — all in one place.</p><div class="home-hero__actions"><a class="button-primary" href="products.php">Explore the collection <span>↗</span></a><a class="text-link" href="#popular">Discover what's popular</a></div><div class="home-hero__trust"><span>✦ Carefully selected finds</span><span>✓ Convenient shopping</span></div></div>';
+echo '<div class="home-hero__copy"><span class="eyebrow"><i></i> THE CLOUDMART EDIT</span><h1>Little things.<br><em>Better living.</em></h1><p>Discover everyday essentials, thoughtful finds and great deals — all in one place.</p><div class="home-hero__actions"><a class="button-primary" href="products.php">Explore the collection <span>↗</span></a><a class="text-link" href="#popular">Discover popular picks</a></div><div class="home-hero__trust"><span>✦ Carefully selected finds</span><span>✓ Convenient shopping</span></div></div>';
 echo '<div class="home-hero__art"><div class="hero-orbit hero-orbit--one"></div><div class="hero-orbit hero-orbit--two"></div>';
 if ($heroProduct) {
     $heroImage = $heroProduct['image'] ? '<img src="'.e($heroProduct['image']).'" alt="'.e($heroProduct['name']).'">' : '<span class="hero-product__fallback">✦</span>';
