@@ -57,7 +57,7 @@ function totals($lines) {
 }
 function head_html($title) {
     $n = array_sum($_SESSION['cart'] ?? []);
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' | CloudMart</title><link rel="stylesheet" href="assets/css/style.css"></head><body><header><a class="logo" href="index.php">☁ CloudMart</a><form action="products.php"><input name="q" placeholder="Search products" aria-label="Search"><button>Search</button></form><nav><a href="products.php">Shop</a><a href="cart.php">Cart ('.$n.')</a>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' | CloudMart</title><script>try{if(sessionStorage.getItem("cmIntroPlayed")){document.documentElement.classList.add("cm-intro-seen");}else{sessionStorage.setItem("cmIntroPlayed","1");}}catch(e){document.documentElement.classList.add("cm-intro-seen");}</script><link rel="stylesheet" href="assets/css/style.css"></head><body><header><a class="logo" href="index.php">☁ CloudMart</a><form action="products.php"><input name="q" placeholder="Search products" aria-label="Search"><button>Search</button></form><nav><a href="products.php">Shop</a><a href="cart.php">Cart ('.$n.')</a>';
     echo isset($_SESSION['uid']) ? '<form method="post" action="login.php">'.field().'<button name="logout" value="1">Log out</button></form>' : '<a href="login.php">Log in</a><a href="register.php">Register</a>';
     echo '</nav></header><main>';
 }
