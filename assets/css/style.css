@@ -462,3 +462,80 @@ footer::before {
     transform: none !important;
   }
 }
+
+/* Centered, padded authentication pages (login and registration) */
+main:has(> .stack) {
+  display: flex;
+  min-height: calc(100vh - 170px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vw, 5.5rem) 1.25rem;
+}
+main:has(> .stack) > h1,
+main:has(> .stack) > .note {
+  width: min(100%, 520px);
+  text-align: center;
+}
+main:has(> .stack) > h1 {
+  margin: 0 0 .65rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+main:has(> .stack) > .note {
+  margin: 0 0 1.2rem;
+  line-height: 1.6;
+}
+main:has(> .stack) > .stack {
+  width: min(100%, 520px);
+  gap: 1.15rem;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(30,45,60,.09);
+  border-radius: 24px;
+  box-shadow: 0 22px 65px rgba(31,48,68,.10);
+  backdrop-filter: blur(14px);
+}
+main:has(> .stack) > .stack label {
+  gap: .55rem;
+  font-size: .9rem;
+}
+main:has(> .stack) > .stack input:not([type="checkbox"]) {
+  min-height: 52px;
+  padding: .85rem 1rem;
+  background: #fbfcfd;
+  border-color: #e2e7ec;
+  border-radius: 12px;
+}
+main:has(> .stack) > .stack input:not([type="checkbox"]):focus {
+  background: #fff;
+  border-color: #7898ba;
+  box-shadow: 0 0 0 4px rgba(120,152,186,.14);
+}
+main:has(> .stack) > .stack label:has([type="checkbox"]) {
+  align-items: center;
+  gap: .65rem;
+  color: #626b74;
+  font-weight: 500;
+}
+main:has(> .stack) > .stack button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: .25rem;
+  border-radius: 12px;
+}
+main:has(> .stack) > .stack a {
+  color: #4d6f94;
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+}
+@media (max-width: 540px) {
+  main:has(> .stack) {
+    min-height: calc(100vh - 150px);
+    padding: 2rem 1rem 3rem;
+  }
+  main:has(> .stack) > .stack {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+}
