@@ -898,3 +898,87 @@ body > header, body > main, body > footer {
 @media (prefers-reduced-motion: reduce) {
   article, .card, article:hover, .card:hover { transform: none !important; }
 }
+
+
+/* Sequential brand intro: logo slides in, catches a shine, fades, then page appears */
+body::before {
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  content: "☁ CloudMart";
+  color: #203246;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(220,236,255,.82), transparent 26rem),
+    #fff;
+  font-size: clamp(2.8rem, 8vw, 5.4rem);
+  font-weight: 850;
+  letter-spacing: -.08em;
+  opacity: 0;
+  visibility: visible;
+  transform: translateX(-110vw);
+  animation: cm-brand-slide-fade 2.65s cubic-bezier(.2,.75,.25,1) both;
+}
+body::after {
+  z-index: 10000;
+  top: 0;
+  left: -75%;
+  width: 55%;
+  height: 100%;
+  border-radius: 0;
+  background: linear-gradient(105deg,
+    transparent 0%,
+    rgba(255,255,255,0) 30%,
+    rgba(255,255,255,.88) 49%,
+    rgba(197,222,248,.42) 54%,
+    transparent 75%);
+  transform: skewX(-18deg);
+  animation: cm-brand-shine 1s ease-in-out .95s both;
+}
+body > header,
+body > main,
+body > footer {
+  opacity: 0;
+  animation: cm-page-after-brand .8s cubic-bezier(.2,.75,.25,1) 2.65s both !important;
+}
+@keyframes cm-brand-slide-fade {
+  0% {
+    opacity: 0;
+    transform: translateX(-110vw) scale(.94);
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  62% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  88% {
+    opacity: 0;
+    transform: translateX(0) scale(.985);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(0) scale(.985);
+  }
+}
+@keyframes cm-brand-shine {
+  0% { left: -75%; opacity: 0; }
+  18% { opacity: 1; }
+  75% { opacity: .9; }
+  100% { left: 125%; opacity: 0; }
+}
+@keyframes cm-page-after-brand {
+  from { opacity: 0; filter: blur(12px); transform: translateY(22px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { display: none !important; animation: none !important; }
+  body > header, body > main, body > footer {
+    opacity: 1 !important;
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
