@@ -1,0 +1,5 @@
+Options -Indexes
+<FilesMatch "^(rds_credentials.*|db|config)\.php$|\.md$|^\.git">
+Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
