@@ -1520,3 +1520,20 @@ body:has(.home-hero) footer {
   .hero-orbit, .art-spark { animation: none !important; }
   .category-tile:hover, .hero-product:hover, .promo-product:hover { transform: none; }
 }
+
+
+/* Skip the brand intro after the first page load in this browser tab. */
+html.cm-intro-seen body::before,
+html.cm-intro-seen body::after {
+  display: none !important;
+  animation: none !important;
+  visibility: hidden !important;
+}
+html.cm-intro-seen body > header,
+html.cm-intro-seen body > main,
+html.cm-intro-seen body > footer {
+  opacity: 1 !important;
+  animation: none !important;
+  filter: none !important;
+  transform: none !important;
+}
