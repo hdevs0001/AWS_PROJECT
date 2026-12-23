@@ -1810,3 +1810,88 @@ body.admin-body .admin-main > form input { min-height:40px; }
  .admin-status-form { align-items:stretch; flex-direction:column; }
  .admin-status-form select,.admin-status-form button { width:100%; }
 }
+
+
+/* Keep admin search controls aligned in one row on every management page. */
+body.admin-body .admin-search-form,
+body.admin-body .admin-product-list>form {
+ display:flex!important;
+ width:100%;
+ max-width:560px;
+ flex-direction:row!important;
+ flex-wrap:nowrap;
+ align-items:center;
+ justify-content:flex-start;
+ gap:12px;
+ margin:0 0 1.15rem;
+ padding:0;
+}
+body.admin-body .admin-search-form input,
+body.admin-body .admin-product-list>form input {
+ display:block;
+ width:auto!important;
+ min-width:0;
+ min-height:46px;
+ flex:1 1 auto;
+ margin:0!important;
+ padding:0 16px!important;
+ border:1px solid #dfe5dc;
+ border-radius:999px;
+ background:#fff;
+}
+body.admin-body .admin-search-form button,
+body.admin-body .admin-product-list>form button {
+ display:inline-flex;
+ width:auto!important;
+ min-width:104px;
+ min-height:46px;
+ flex:0 0 auto;
+ align-items:center;
+ justify-content:center;
+ margin:0!important;
+ padding:0 20px!important;
+ border-radius:999px;
+ white-space:nowrap;
+}
+body.admin-body .admin-category-create form {
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap;
+ align-items:center;
+ gap:12px;
+}
+body.admin-body .admin-category-create form input {
+ width:auto!important;
+ min-width:0;
+ flex:1 1 auto;
+ margin:0!important;
+}
+body.admin-body .admin-category-create form button {
+ width:auto!important;
+ min-width:130px;
+ flex:0 0 auto;
+ margin:0!important;
+}
+body.admin-body .admin-table-form {
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap;
+ align-items:center;
+ gap:8px;
+}
+body.admin-body .admin-table-form input,
+body.admin-body .admin-table-form button {
+ margin:0!important;
+}
+@media(max-width:520px) {
+ body.admin-body .admin-search-form,
+ body.admin-body .admin-product-list>form,
+ body.admin-body .admin-category-create form {
+  gap:8px;
+ }
+ body.admin-body .admin-search-form button,
+ body.admin-body .admin-product-list>form button {
+  min-width:88px;
+  padding:0 14px!important;
+ }
+}
