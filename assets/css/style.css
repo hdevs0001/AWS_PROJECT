@@ -539,3 +539,35 @@ main:has(> .stack) > .stack a {
     border-radius: 18px;
   }
 }
+
+/* Whole-site entrance: runs once when each page is first loaded */
+@keyframes cm-site-enter {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+body > header {
+  animation: cm-site-enter .8s cubic-bezier(.2,.75,.25,1) both;
+}
+body > main {
+  animation: cm-site-enter .95s cubic-bezier(.2,.75,.25,1) .08s both;
+}
+body > footer {
+  animation: cm-site-enter .8s cubic-bezier(.2,.75,.25,1) .16s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  body > header,
+  body > main,
+  body > footer {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
