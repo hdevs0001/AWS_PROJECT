@@ -61,7 +61,19 @@ function head_html($title) {
     echo isset($_SESSION['uid']) ? '<form method="post" action="login.php">'.field().'<button name="logout" value="1">Log out</button></form>' : '<a href="login.php">Log in</a><a href="register.php">Register</a>';
     echo '</nav></header><main>';
 }
-function foot_html() { echo '</main><footer><a href="contact.php">Contact us</a> © '.date('Y').' CloudMart</footer></body></html>'; }
+function foot_html() {
+    echo '</main><footer><a href="contact.php">Contact us</a> © '.date('Y').' CloudMart</footer>';
+    echo '<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>';
+    echo '<script>
+      (function () {
+        if (!window.Lenis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true });
+        window.cloudMartLenis = lenis;
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      })();
+    </script></body></html>';
+}
 // Records an attempt; false once 5 happen within 15 minutes
 function allow($key) {
     $f = sys_get_temp_dir().'/cm_'.hash('sha256', $key.($_SERVER['REMOTE_ADDR'] ?? ''));
