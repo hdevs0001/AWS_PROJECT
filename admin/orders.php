@@ -14,11 +14,22 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 }
 top('Orders');
 if ($o=q('SELECT * FROM orders WHERE id=?',[(int)($_GET['id'] ?? 0)])->fetch()) {
-    foreach (['order_number','full_name','email','phone','shipping_address','city','state','postal_code','country','total_amount','payment_method','payment_status','order_status'] as $k) echo '<p>'.ucfirst(str_replace('_',' ',$k)).': <b>'.e($o[$k]).'</b></p>';
-    foreach (q('SELECT * FROM order_items WHERE order_id=?',[$o['id']]) as $i) echo '<p class="row">'.e($i['product_name']).' × '.$i['quantity'].' = '.money($i['total_price']).'</p>';
-    echo '<form method="post">'.field().'<input type="hidden" name="id" value="'.$o['id'].'"><select name="status">'; foreach ($states as $s) echo '<option'.($s===$o['order_status']?' selected':'').">$s</option>"; echo '</select><button>Update status</button></form>';
+    echo '<div class="admin-panel admin-order-detail"><div class="admin-panel-heading"><div><p class="admin-kicker">ORDER DETAILS</p><h2>'.e($o['order_number']).'</h2></div><a class="admin-text-link" href="orders.php">← Back to orders</a></div>';
+    echo '<div class="admin-detail-grid">';
+    foreach (['full_name'=>'Customer','email'=>'Email','phone'=>'Phone','shipping_address'=>'Address','city'=>'City','state'=>'State','postal_code'=>'Postal code','country'=>'Country','total_amount'=>'Total','payment_method'=>'Payment method','payment_status'=>'Payment status','order_status'=>'Order status'] as $k=>$label) echo '<div><small>'.e($label).'</small><b>'.($k==='total_amount'?money($o[$k]):e($o[$k]??'—')).'</b></div>';
+    echo '</div><h3 class="admin-subheading">Items in this order</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th><th>Total</th></tr></thead><tbody>';
+    $items=q('SELECT * FROM order_items WHERE order_id=?',[$o['id']])->fetchAll();
+    if(!$items) echo '<tr><td colspan="4" class="admin-empty-cell">No order items found.</td></tr>';
+    foreach($items as $i) echo '<tr><td><b>'.e($i['product_name']).'</b></td><td>'.(int)$i['quantity'].'</td><td>'.money($i['price']??$i['total_price']).'</td><td>'.money($i['total_price']).'</td></tr>';
+    echo '</tbody></table></div><form class="admin-status-form" method="post">'.field().'<input type="hidden" name="id" value="'.(int)$o['id'].'"><label>Update order status <select name="status">';
+    foreach ($states as $s) echo '<option'.($s===$o['order_status']?' selected':'').'>'.e($s).'</option>';
+    echo '</select></label><button>Update status</button></form></div>';
 } else {
     $like=search(); $f=in_array($_GET['status'] ?? '',$states,true)?$_GET['status']:'%';
-    echo '<p class="chips"><a href="orders.php">All</a>'; foreach ($states as $s) echo "<a href='?status=$s'>$s</a>"; echo '</p>';
-    foreach (q('SELECT * FROM orders WHERE order_status LIKE ? AND (order_number LIKE ? OR full_name LIKE ?) ORDER BY id DESC',[$f,$like,$like]) as $r) echo '<p class="row"><a href="?id='.$r['id'].'">'.e($r['order_number']).'</a><span>'.e($r['full_name']).'</span>'.e($r['order_status']).' '.money($r['total_amount']).'</p>';
+    echo '<div class="admin-filter-links"><a href="orders.php">All orders</a>'; foreach ($states as $s) echo '<a href="?status='.rawurlencode($s).'">'.e($s).'</a>'; echo '</div>';
+    $rows=q('SELECT * FROM orders WHERE order_status LIKE ? AND (order_number LIKE ? OR full_name LIKE ?) ORDER BY id DESC',[$f,$like,$like])->fetchAll();
+    echo '<div class="admin-panel admin-table-panel"><div class="admin-table-wrap"><table class="admin-table admin-data-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th>Status</th><th>Total</th><th>Action</th></tr></thead><tbody>';
+    if(!$rows) echo '<tr><td colspan="7" class="admin-empty-cell">No orders found.</td></tr>';
+    foreach($rows as $r) echo '<tr><td><b>'.e($r['order_number']).'</b></td><td>'.e($r['full_name']).'<small class="admin-cell-sub">'.e($r['email']).'</small></td><td>'.e(date('d M Y',strtotime($r['created_at']))).'</td><td>'.e($r['payment_method']).'<small class="admin-cell-sub">'.e($r['payment_status']).'</small></td><td><span class="admin-status">'.e($r['order_status']).'</span></td><td><b>'.money($r['total_amount']).'</b></td><td><a class="admin-product-edit" href="?id='.(int)$r['id'].'">View details</a></td></tr>';
+    echo '</tbody></table></div></div>';
 }
