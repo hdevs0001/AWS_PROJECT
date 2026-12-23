@@ -612,3 +612,66 @@ body > footer {
   }
 }
 
+/* CloudMart intro: show the brand first, then reveal the page */
+body::before {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  content: "☁ CloudMart";
+  color: #202a36;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(220,236,255,.75), transparent 24rem),
+    #fff;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 850;
+  letter-spacing: -.075em;
+  pointer-events: none;
+  animation: cm-intro-screen 2.15s cubic-bezier(.7,0,.2,1) both;
+}
+body::after {
+  position: fixed;
+  z-index: 10000;
+  top: 50%;
+  left: 50%;
+  width: clamp(115px, 24vw, 210px);
+  height: 3px;
+  content: "";
+  background: linear-gradient(90deg, transparent, #7898ba, #d6c9ff, transparent);
+  border-radius: 99px;
+  pointer-events: none;
+  transform: translate(-50%, 2.6rem) scaleX(0);
+  transform-origin: center;
+  animation: cm-intro-line 1.15s cubic-bezier(.2,.75,.25,1) .35s both;
+}
+body > header,
+body > main,
+body > footer {
+  opacity: 0;
+  animation: cm-page-reveal .85s cubic-bezier(.2,.75,.25,1) 1.35s both !important;
+}
+@keyframes cm-intro-screen {
+  0%, 68% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes cm-intro-line {
+  0% { opacity: 0; transform: translate(-50%, 2.6rem) scaleX(0); }
+  35% { opacity: 1; transform: translate(-50%, 2.6rem) scaleX(1); }
+  75% { opacity: 1; transform: translate(-50%, 2.6rem) scaleX(1); }
+  100% { opacity: 0; transform: translate(-50%, 2.6rem) scaleX(.65); }
+}
+@keyframes cm-page-reveal {
+  from { opacity: 0; filter: blur(12px); transform: translateY(20px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { display: none !important; animation: none !important; }
+  body > header, body > main, body > footer {
+    opacity: 1 !important;
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
