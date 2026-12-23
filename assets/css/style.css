@@ -1665,3 +1665,8 @@ html.cm-intro-seen body.admin-body .admin-sidebar,
 html.cm-intro-seen body.admin-body .admin-workspace,
 html.cm-intro-seen body.admin-body .admin-topbar,
 html.cm-intro-seen body.admin-body .admin-main { opacity:1!important; animation:none!important; filter:none!important; transform:none!important; }
+
+
+/* First admin entry uses the same one-time brand intro as the storefront. */
+body.admin-body .admin-sidebar,
+body.admin-body .admin-workspace { opacity:0; animation:cm-page-after-brand .8s cubic-bezier(.2,.75,.25,1) 2.65s both; }
